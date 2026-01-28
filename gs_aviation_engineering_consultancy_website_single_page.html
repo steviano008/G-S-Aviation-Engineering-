@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GS Aviation Engineering Consultancy</title>
+  <meta name="description" content="UAE-based aircraft engineering consultancy providing Part-21 aligned modification & repair engineering, interiors, production drawing support, livery design, and Part-21J training worldwide." />
+  <meta name="theme-color" content="#0b0b0b" />
+
+  <style>
+    :root{
+      --bg:#0b0b0b;
+      --panel:#111111;
+      --muted:#a6a6a6;
+      --text:#f5f5f5;
+      --line:#222;
+      --accent:#ffffff;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius:18px;
+      --max:1120px;
+      --pad:24px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1200px 700px at 20% 0%, #1a1a1a 0%, var(--bg) 60%), var(--bg);
+      color:var(--text);
+      line-height:1.55;
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 var(--pad)}
+
+    /* Header */
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(11,11,11,.72);
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:16px;
+    }
+    .brand{display:flex; align-items:center; gap:12px; min-width:220px}
+    .mark{
+      width:40px; height:40px; border-radius:12px;
+      border:1px solid rgba(255,255,255,.18);
+      background: linear-gradient(145deg, #1c1c1c, #0e0e0e);
+      display:grid; place-items:center;
+      box-shadow: var(--shadow);
+    }
+    .mark svg{opacity:.95}
+    .brand .name{font-weight:800; letter-spacing:.6px; font-size:14px; text-transform:uppercase}
+    .brand .tag{font-size:12px; color:var(--muted); margin-top:2px}
+
+    .links{display:flex; gap:18px; align-items:center}
+    .links a{font-size:13px; color:rgba(255,255,255,.86)}
+    .links a:hover{color:#fff}
+
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:10px 14px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.06);
+      font-size:13px;
+      gap:10px;
+      transition: transform .12s ease, background .12s ease;
+    }
+    .btn:hover{background: rgba(255,255,255,.10); transform: translateY(-1px)}
+    .btn.primary{
+      background:#fff; color:#000; border-color:#fff;
+    }
+    .btn.primary:hover{background: #f2f2f2}
+
+    .menuBtn{display:none}
+
+    /* Hero */
+    .hero{padding:70px 0 34px}
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:28px;
+      align-items:stretch;
+    }
+    .pill{
+      display:inline-flex; gap:10px; align-items:center;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.05);
+      color:rgba(255,255,255,.9);
+      font-size:12px;
+      margin-bottom:14px;
+    }
+    h1{
+      margin:0 0 12px;
+      font-size:44px;
+      line-height:1.06;
+      letter-spacing:-.6px;
+    }
+    .lead{color:rgba(255,255,255,.82); font-size:16px; margin:0 0 18px}
+    .meta{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px}
+    .chip{font-size:12px; color:rgba(255,255,255,.85); border:1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.04); padding:8px 10px; border-radius:999px}
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius);
+      padding:18px;
+      box-shadow: var(--shadow);
+    }
+    .heroCard{display:flex; flex-direction:column; gap:14px; justify-content:space-between}
+    .heroCard h3{margin:0; font-size:14px; letter-spacing:.5px; text-transform:uppercase; color:rgba(255,255,255,.9)}
+    .heroCard p{margin:0; color:rgba(255,255,255,.8); font-size:13px}
+    .kpis{display:grid; grid-template-columns: repeat(2, 1fr); gap:12px; margin-top:8px}
+    .kpi{padding:12px; border-radius:14px; border:1px solid rgba(255,255,255,.10); background: rgba(0,0,0,.25)}
+    .kpi .n{font-weight:900; font-size:18px; letter-spacing:.2px}
+    .kpi .t{color:var(--muted); font-size:12px; margin-top:2px}
+
+    /* Sections */
+    section{padding:46px 0}
+    .sectionHead{display:flex; justify-content:space-between; align-items:flex-end; gap:18px; margin-bottom:18px}
+    .sectionHead h2{margin:0; font-size:22px; letter-spacing:-.2px}
+    .sectionHead p{margin:0; color:rgba(255,255,255,.72); font-size:13px; max-width:560px}
+
+    .grid3{display:grid; grid-template-columns: repeat(3, 1fr); gap:14px}
+    .grid2{display:grid; grid-template-columns: repeat(2, 1fr); gap:14px}
+
+    .service h4{margin:0 0 8px; font-size:14px; text-transform:uppercase; letter-spacing:.6px}
+    .service ul{margin:0; padding-left:16px; color:rgba(255,255,255,.78); font-size:13px}
+    .service li{margin:7px 0}
+
+    .muted{color:var(--muted)}
+    .listPlain{margin:0; padding-left:18px; color:rgba(255,255,255,.78); font-size:13px}
+
+    /* Contact */
+    .contactGrid{display:grid; grid-template-columns: .95fr 1.05fr; gap:14px}
+    .contactItem{display:flex; gap:12px; align-items:flex-start}
+    .icon{
+      width:36px; height:36px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      display:grid; place-items:center;
+      flex:0 0 auto;
+    }
+
+    footer{padding:26px 0 46px; border-top:1px solid rgba(255,255,255,.08); color:rgba(255,255,255,.66)}
+
+    /* Mobile */
+    @media (max-width: 920px){
+      .heroGrid{grid-template-columns: 1fr;}
+      h1{font-size:38px}
+      .grid3{grid-template-columns: 1fr;}
+      .grid2{grid-template-columns: 1fr;}
+      .contactGrid{grid-template-columns: 1fr;}
+      .links{display:none}
+      .menuBtn{display:inline-flex}
+      .mobileMenu{display:none; padding:12px 0 16px}
+      .mobileMenu.open{display:block}
+      .mobileMenu a{display:block; padding:10px 0; border-top:1px solid rgba(255,255,255,.06); color:rgba(255,255,255,.9); font-size:13px}
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap">
+      <div class="nav">
+        <div class="brand">
+          <div class="mark" aria-hidden="true" title="GS Aviation Engineering">
+            <!-- Company logo (black & white matte) -->
+            <img src="logo-gs-aviation.png" alt="GS Aviation Engineering logo" style="width:28px;height:28px;object-fit:contain;filter:grayscale(100%);" />
+          </div>
+          <div>
+            <div class="name">GS Aviation Engineering</div>
+            <div class="tag">UAE-based • Worldwide Consultancy</div>
+          </div>
+        </div>
+
+        <nav class="links" aria-label="Primary">
+          <a href="#services">Services</a>
+          <a href="#industries">Clients</a>
+          <a href="#training">Part-21J Training</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div style="display:flex; gap:10px; align-items:center;">
+          <a class="btn" href="#contact" aria-label="Get a quote">Get a Quote</a>
+          <a class="btn primary" href="mailto:stevianopart21j@gmail.com?subject=Engineering%20Enquiry%20-%20GS%20Aviation%20Engineering" aria-label="Email GS Aviation Engineering">Email</a>
+          <button class="btn menuBtn" id="menuBtn" aria-label="Open menu">Menu</button>
+        </div>
+      </div>
+      <div class="mobileMenu" id="mobileMenu" aria-label="Mobile navigation">
+        <a href="#services">Services</a>
+        <a href="#industries">Clients</a>
+        <a href="#training">Part-21J Training</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <div class="wrap hero">
+      <div class="heroGrid">
+        <div>
+          <div class="pill">✈︎ Aircraft Engineering • Airworthiness • Design Support</div>
+          <h1>Aircraft engineering consultancy for modifications, repairs, interiors, and production support.</h1>
+          <p class="lead">Based in the UAE and serving clients worldwide. We support <strong>minor to major modifications</strong>, <strong>structural repairs</strong>, <strong>cabin interiors</strong>, <strong>placards/decals production drawings</strong>, <strong>livery design</strong>, and <strong>Part-21J training</strong> aligned with EASA/FAA/UK CAA and applicable national authority requirements.</p>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+            <a class="btn primary" href="#contact">Request a Proposal</a>
+            <a class="btn" href="#services">View Work Scope</a>
+          </div>
+
+          <div class="meta">
+            <span class="chip">UAE-based (Abu Dhabi)</span>
+            <span class="chip">Worldwide support</span>
+            <span class="chip">Structures & Interiors</span>
+            <span class="chip">EASA Part-21 aligned</span>
+          </div>
+        </div>
+
+        <aside class="card heroCard">
+          <div>
+            <h3>Fast technical response</h3>
+            <p>Send your enquiry and we’ll respond with a clear scope, deliverables, and regulatory pathway.</p>
+            <div class="kpis">
+              <div class="kpi">
+                <div class="n">9+ yrs</div>
+                <div class="t">Design & Airworthiness</div>
+              </div>
+              <div class="kpi">
+                <div class="n">EASA / FAA</div>
+                <div class="t">Compliance mindset</div>
+              </div>
+              <div class="kpi">
+                <div class="n">Remote + On-site</div>
+                <div class="t">Flexible delivery</div>
+              </div>
+              <div class="kpi">
+                <div class="n">Confidential</div>
+                <div class="t">IP respected</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="border-top:1px solid rgba(255,255,255,.08); padding-top:14px;">
+            <p class="muted" style="margin:0 0 10px; font-size:12px;">Primary contact</p>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <a class="btn" href="tel:+971503875524">Call: +971 50 387 5524</a>
+              <a class="btn" href="mailto:stevianopart21j@gmail.com?subject=Engineering%20Enquiry%20-%20GS%20Aviation%20Engineering">stevianopart21j@gmail.com</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="wrap">
+        <div class="sectionHead">
+          <div>
+            <h2>Work Scope</h2>
+            <p>Engineering deliverables can include certification plans, compliance matrices, drawings, substantiation reports, test plans/reports, installation packages, and embodiment support.</p>
+          </div>
+        </div>
+
+        <div class="grid3">
+          <div class="card service">
+            <h4>Modifications (Minor & Major)</h4>
+            <ul>
+              <li>Concept-to-approval support for modifications and upgrades</li>
+              <li>Certification plans, MoC selection, compliance matrices</li>
+              <li>Liaison with OEMs/DOA/Authorities; STC support</li>
+            </ul>
+          </div>
+
+          <div class="card service">
+            <h4>Repairs & Substantiation</h4>
+            <ul>
+              <li>Metallic & composite repairs (primary/secondary structure)</li>
+              <li>Damage mapping, SRM exceedance repair pathways</li>
+              <li>Stress/FEA support; DTA substantiation where applicable</li>
+            </ul>
+          </div>
+
+          <div class="card service">
+            <h4>Interiors & Cabin Engineering</h4>
+            <ul>
+              <li>Seats, monuments, partitions, galleys, cabin layouts</li>
+              <li>Flammability plan/report support and material compliance</li>
+              <li>Installation drawings and embodiment assistance</li>
+            </ul>
+          </div>
+
+          <div class="card service">
+            <h4>Placards & Decals</h4>
+            <ul>
+              <li>Placards/labels/markings design aligned with OEM data</li>
+              <li>Production drawings, artwork files, installation layouts</li>
+              <li>Production support: vendor coordination & conformity</li>
+            </ul>
+          </div>
+
+          <div class="card service">
+            <h4>Seat Covers & Carpets</h4>
+            <ul>
+              <li>Installation engineering & configuration control</li>
+              <li>Production drawings and work instructions</li>
+              <li>Conformity documentation; weight/material considerations</li>
+            </ul>
+          </div>
+
+          <div class="card service">
+            <h4>Livery Design</h4>
+            <ul>
+              <li>Concept + detailed livery design for commercial/private aircraft</li>
+              <li>Engineering compatibility checks (weight/material/surface)</li>
+              <li>Coordination with paint shops/MRO for implementation</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="margin-top:14px" class="grid2">
+          <div class="card">
+            <h4 style="margin:0 0 8px; text-transform:uppercase; letter-spacing:.6px; font-size:14px;">Airworthiness & Compliance Consulting</h4>
+            <ul class="listPlain">
+              <li>AD/SB review, regulatory pathway advice, and documentation review</li>
+              <li>Part-21 style project setup: forms, procedures, and audit readiness</li>
+              <li>Embodiment support: EO/RC/NRC preparation and maintenance interface</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4 style="margin:0 0 8px; text-transform:uppercase; letter-spacing:.6px; font-size:14px;">Sustainability-Driven Engineering</h4>
+            <ul class="listPlain">
+              <li>Material efficiency, weight reduction opportunities, low-waste approaches</li>
+              <li>Lifecycle-aware engineering decisions while maintaining compliance</li>
+              <li>Support ESG-aligned engineering transformations for aviation organizations</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="margin-top:14px;" class="card">
+          <p style="margin:0; color:rgba(255,255,255,.78); font-size:13px;">
+            <strong>Note:</strong> Services are provided under applicable regulatory frameworks and, where required, through coordination with approved organizations (e.g., DOA/POA/MRO) for approvals, conformity, and return-to-service.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INDUSTRIES -->
+    <section id="industries">
+      <div class="wrap">
+        <div class="sectionHead">
+          <div>
+            <h2>Who we support</h2>
+            <p>Operators, MROs, lessors, owners, and engineering organizations needing structured, compliant engineering support.</p>
+          </div>
+        </div>
+
+        <div class="grid3">
+          <div class="card">
+            <h4 style="margin:0 0 8px; text-transform:uppercase; letter-spacing:.6px; font-size:14px;">Aircraft Operators</h4>
+            <p class="muted" style="margin:0; font-size:13px;">Commercial, charter, cargo, and business aviation.</p>
+          </div>
+          <div class="card">
+            <h4 style="margin:0 0 8px; text-transform:uppercase; letter-spacing:.6px; font-size:14px;">MRO Organizations</h4>
+            <p class="muted" style="margin:0; font-size:13px;">Base/line/cabin maintenance engineering support and production interface.</p>
+          </div>
+          <div class="card">
+            <h4 style="margin:0 0 8px; text-transform:uppercase; letter-spacing:.6px; font-size:14px;">Lessors & Owners</h4>
+            <p class="muted" style="margin:0; font-size:13px;">Asset upgrades, cabin refresh, and compliance documentation support.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRAINING -->
+    <section id="training">
+      <div class="wrap">
+        <div class="sectionHead">
+          <div>
+            <h2>EASA Part-21J Training</h2>
+            <p>Structured training for engineers and organizations who want Part-21J awareness, best practices, and practical workflows.</p>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="card">
+            <h4 style="margin:0 0 8px; text-transform:uppercase; letter-spacing:.6px; font-size:14px;">Training Modules (examples)</h4>
+            <ul class="listPlain">
+              <li>DOH / DOP fundamentals, roles, responsibilities, and interfaces</li>
+              <li>Certification plans, MoC selection, compliance demonstration</li>
+              <li>Minor vs major changes/repairs, STC overview, authority interaction</li>
+              <li>CVE-style checking approach and compliance verification mindset</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4 style="margin:0 0 8px; text-transform:uppercase; letter-spacing:.6px; font-size:14px;">Delivery</h4>
+            <ul class="listPlain">
+              <li>Remote live sessions (UAE time zone friendly) or on-site in the UAE</li>
+              <li>Custom syllabus for operators/MRO/engineering teams</li>
+              <li>Templates: certification plan, compliance matrix, checklists</li>
+            </ul>
+            <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+              <a class="btn primary" href="mailto:stevianopart21j@gmail.com?subject=Part-21J%20Training%20Enquiry%20-%20GS%20Aviation%20Engineering">Request Training Quote</a>
+              <a class="btn" href="#contact">Ask a Question</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="wrap">
+        <div class="sectionHead">
+          <div>
+            <h2>About</h2>
+            <p>Built on real-world aircraft engineering experience across structures, interiors, airworthiness, and compliance.</p>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="card">
+            <h4 style="margin:0 0 8px; text-transform:uppercase; letter-spacing:.6px; font-size:14px;">Founder</h4>
+            <p style="margin:0 0 10px; color:rgba(255,255,255,.82); font-size:13px;"><strong>G. S. R. Soysa, MSc, BEng (Hons)</strong></p>
+            <ul class="listPlain">
+              <li>9+ years in aircraft design, compliance verification, and airworthiness</li>
+              <li>Structures & interiors engineering; repair/modification support</li>
+              <li>Sustainability-focused advisory for aviation organizations</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4 style="margin:0 0 8px; text-transform:uppercase; letter-spacing:.6px; font-size:14px;">Approach</h4>
+            <ul class="listPlain">
+              <li>Clear scope and deliverables (what you get, when you get it)</li>
+              <li>Compliance-first engineering with practical, cost-effective execution</li>
+              <li>Strong production interface for smooth embodiment at MRO/line</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="wrap">
+        <div class="sectionHead">
+          <div>
+            <h2>Contact</h2>
+            <p>Send your requirement (aircraft type, issue, objective, timeline). We’ll reply with a proposal and regulatory pathway.</p>
+          </div>
+        </div>
+
+        <div class="contactGrid">
+          <div class="card">
+            <div class="contactItem">
+              <div class="icon" aria-hidden="true">☎</div>
+              <div>
+                <div style="font-weight:700;">Phone (UAE)</div>
+                <div class="muted" style="font-size:13px;"><a href="tel:+971503875524">+971 50 387 5524</a></div>
+              </div>
+            </div>
+            <div style="height:12px"></div>
+            <div class="contactItem">
+              <div class="icon" aria-hidden="true">✉</div>
+              <div>
+                <div style="font-weight:700;">Email</div>
+                <div class="muted" style="font-size:13px;"><a href="mailto:stevianopart21j@gmail.com">stevianopart21j@gmail.com</a></div>
+              </div>
+            </div>
+            <div style="height:12px"></div>
+            <div class="contactItem">
+              <div class="icon" aria-hidden="true">📍</div>
+              <div>
+                <div style="font-weight:700;">Base</div>
+                <div class="muted" style="font-size:13px;">Abu Dhabi, United Arab Emirates (Worldwide service)</div>
+              </div>
+            </div>
+
+            <div style="margin-top:14px; border-top:1px solid rgba(255,255,255,.08); padding-top:14px;">
+              <p class="muted" style="margin:0; font-size:12px;">Suggested email subject:</p>
+              <p style="margin:6px 0 0; font-size:13px;">Engineering Enquiry – [Aircraft Type] – [Repair/Mod/Interiors/Livery]</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <h4 style="margin:0 0 8px; text-transform:uppercase; letter-spacing:.6px; font-size:14px;">Quick enquiry template</h4>
+            <p class="muted" style="margin:0 0 10px; font-size:13px;">Copy/paste into email to speed up the response.</p>
+
+            <div style="border:1px solid rgba(255,255,255,.10); background: rgba(0,0,0,.25); padding:14px; border-radius:14px;">
+              <pre style="margin:0; white-space:pre-wrap; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace; font-size:12px; color:rgba(255,255,255,.82);">Aircraft Type/Registration:
+Scope Needed (repair/mod/interiors/placards/livery/training):
+Reference Data Available (AMM/SRM/SB/EO photos):
+Target timeline:
+Location (if on-site support required):
+Any constraints (cost/weight/lead time):</pre>
+            </div>
+
+            <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+              <a class="btn primary" href="mailto:stevianopart21j@gmail.com?subject=Engineering%20Enquiry%20-%20GS%20Aviation%20Engineering">Email Now</a>
+              <a class="btn" href="#services">See Services</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <div style="display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; align-items:center;">
+          <div>
+            <div style="font-weight:800; letter-spacing:.5px; text-transform:uppercase; color:rgba(255,255,255,.86);">GS Aviation Engineering Consultancy</div>
+            <div class="muted" style="font-size:12px;">UAE-based • Worldwide service • Confidential engineering support</div>
+          </div>
+          <div class="muted" style="font-size:12px;">© <span id="year"></span> GS Aviation Engineering. All rights reserved.</div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Mobile menu
+    const btn = document.getElementById('menuBtn');
+    const menu = document.getElementById('mobileMenu');
+    if (btn && menu) {
+      btn.addEventListener('click', () => menu.classList.toggle('open'));
+      menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+    }
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
